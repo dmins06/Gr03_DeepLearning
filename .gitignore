@@ -1,0 +1,7 @@
+# Auto-downloaded Fashion-MNIST dataset (~82 MB)
+data/
+
+# Python / Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
