@@ -15,13 +15,15 @@ This document maintains a transparent record of AI-assisted development, documen
 
 | Date | AI Tool | Task | AI Contribution | Human Review | Validation Status |
 |---|---|---|---|---|---|
-| 2026-12-20 | Google Antigravity (Gemini Carbon) | Multi-lab repository restructuring & documentation | Synced remote `origin/main`, moved previous root `README.md` to `Lab1/README.md` with updated usage paths, added `.gitkeep` to `lab2/` and `lab3/`, created root `README.md` and `AI_USAGE.md`, and committed with Conventional Commits | User-directed structure & approved push | Verified via `git status` and `git diff`; `git push` pending host GitHub credential (`gh`) |
+| 2026-12-20 | Google Antigravity (Gemini Carbon) | Multi-lab repository restructuring & documentation | Synced remote `origin/main`, moved previous root `README.md` to `Lab1/README.md` with updated usage paths, added `.gitkeep` to `lab2/` and `lab3/`, created root `README.md` and `AI_USAGE.md`, and committed with Conventional Commits | User-directed structure & approved push | Verified and pushed to `origin/main` (`153e0f7`) |
+| 2026-12-20 | Google Antigravity (Gemini Carbon) | Team contributing guidelines | Created `CONTRIBUTING.md` covering local setup, lab folder conventions, Jupyter Notebook reproducibility rules, branch/PR workflow, and pre-PR checklist; added Contributing summary section and link in `README.md` | User-approved content & push to `main` | Verified via `git status` and `git diff` |
 
 ## Generated or Modified Components
 
-- `README.md` (created root multi-lab overview)
+- `README.md` (created root multi-lab overview and added Contributing section)
+- `CONTRIBUTING.md` (created team contribution and Git/Notebook workflow guide)
 - `Lab1/README.md` (relocated from previous root `README.md` and updated relative run instructions)
-- `AI_USAGE.md` (created AI usage record)
+- `AI_USAGE.md` (created and updated AI usage record)
 - `lab2/.gitkeep`, `lab3/.gitkeep` (created directory placeholders)
 
 ## Verification Performed

@@ -58,6 +58,7 @@ Gr03_DeepLearning/
 │   └── .gitkeep
 ├── .gitignore
 ├── AI_USAGE.md
+├── CONTRIBUTING.md
 └── README.md
 ```
 
@@ -96,15 +97,25 @@ See [`Lab1/README.md`](Lab1/README.md) for detailed experiment configurations an
 - Execute all cells in `Lab1/FashionMNIST.ipynb` sequentially (`Restart & Run All`).
 - Verify that `Lab1/outputs/lab1/` generates `experiment_results.csv`, training curves, `confusion_matrix.png`, `predictions.png`, and `best_fashionmnist_model.pt`, and that the checkpoint reload assertion in the final evaluation cells completes without error.
 
-## 9. Team Members
+## 9. Contributing
+
+Team members working on `lab2/`, `lab3/`, or repository improvements should follow our branch-and-PR workflow, lab directory conventions, and notebook reproducibility checklist:
+
+- Create a dedicated branch from `main` (e.g., `feat/lab2-<topic>`), use **Conventional Commits**, and open a **Pull Request** for teammate review.
+- Keep raw datasets excluded (`data/`) and verify notebooks with **Restart & Run All** before committing.
+- Update the lab's `README.md`, root status table, and [`AI_USAGE.md`](AI_USAGE.md) prior to opening a PR.
+
+Read the full step-by-step guide in [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## 10. Team Members
 
 - **Group 03** – Deep Learning Coursework (`dmins06` and team members; detailed member roster pending).
 
-## 10. Known Limitations
+## 11. Known Limitations
 
 - **Lab 1:** Experiments are evaluated with a single fixed random seed (`42`) and without data augmentation or learning-rate scheduling.
 - **Upcoming Labs:** `lab2/` and `lab3/` are currently placeholder directories awaiting future lab implementations.
 
-## 11. License
+## 12. License
 
 For academic and educational coursework use only (no formal open-source license specified).
