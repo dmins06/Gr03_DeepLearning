@@ -1,97 +1,67 @@
-# Lab 1 – FashionMNIST Classification with PyTorch
+# Deep Learning Labs – Group 03
 
-**Deep Learning | Group 03**
+**Coursework Repository | Group 03**
 
-## 1. Overview
+## 1. Overview & Objectives
 
-This lab implements and evaluates Multilayer Perceptron (MLP) and Convolutional Neural Network (CNN) models for classifying fashion images using PyTorch.
+This repository organizes practical Deep Learning laboratory assignments for **Group 03**, covering neural network design, training pipelines, hyperparameter tuning, performance evaluation, and experiment reproducibility using PyTorch.
 
-**Objectives:**
-- Build and train neural networks from scratch.
-- Compare model architectures and hyperparameters.
-- Evaluate classification performance using Loss and Accuracy.
-- Visualize predictions and save the best-performing model.
+## 2. Labs & Development Status
 
-## 2. Dataset
-
-**Fashion-MNIST** contains 70,000 grayscale images (28 × 28 pixels) across 10 clothing categories.
-
-| Dataset | Images |
-|---|---:|
-| Training | 54,000 |
-| Validation | 6,000 |
-| Testing | 10,000 |
-
-**Preprocessing:** Tensor conversion and normalization to [-1, 1].
-
-Source: [Fashion-MNIST – Zalando Research](https://github.com/zalandoresearch/fashion-mnist)
-
-## 3. Technologies
-
-- Python 3.12
-- PyTorch & Torchvision
-- NumPy & Pandas
-- Matplotlib
-- Scikit-learn
-- Jupyter Notebook
-
-Training supports CUDA GPU with automatic mixed precision (AMP) and CPU fallback.
-
-## 4. Methodology
-
-**Models:**
-- **MLP:** Flatten → Linear(128) → ReLU → Linear(64) → ReLU → Output(10).
-- **CNN:** Two convolutional blocks with ReLU and MaxPooling, followed by fully connected classification layers.
-
-**Training configuration:**
-- Optimizer: Adam
-- Loss function: CrossEntropyLoss
-- Epochs: 10
-- Random seed: 42
-
-### Experiments
-
-| ID | Model | Learning Rate | Batch Size |
+| Folder | Lab Topic | Status | Summary |
 |---|---|---|---|
-| E1 | MLP | 0.001 | 64 |
-| E2 | MLP | 0.01 | 64 |
-| E3 | CNN | 0.001 | 64 |
-| E4 | CNN | 0.001 | 128 |
+| [`Lab1/`](Lab1/README.md) | Fashion-MNIST Classification (MLP vs. CNN) | Completed | PyTorch MLP & CNN experiments (`E1`–`E4`), best test accuracy **91.15%** (`E3 – CNN`) |
+| `lab2/` | Lab 2 | Planned | Directory initialized for upcoming assignment |
+| `lab3/` | Lab 3 | Planned | Directory initialized for upcoming assignment |
 
-The best model is selected using validation accuracy, with validation loss as the tie-breaker.
+## 3. Technology Stack
 
-## 5. Experimental Results
+- **Language:** Python 3.12
+- **Deep Learning:** PyTorch, Torchvision (CUDA + Automatic Mixed Precision with CPU fallback)
+- **Data & Evaluation:** NumPy, Pandas, Scikit-learn
+- **Visualization & Interactive Computing:** Matplotlib, Jupyter Notebook (`ipykernel`)
 
-Results recorded from the committed notebook (CPU execution):
+## 4. System Architecture & Workflow
 
-| Experiment | Best Validation Accuracy |
-|---|---:|
-| E1 – MLP | 88.73% |
-| E2 – MLP | 86.32% |
-| **E3 – CNN** | **91.68%** |
-| E4 – CNN | 90.98% |
+Each lab follows a self-contained experimental pipeline inside its respective directory:
 
-**Best Model: E3 – CNN**
+```text
+Dataset Download & Preprocessing -> Model Architectures -> Training & Validation Loop -> Metric Curves & Evaluation -> Checkpoint Persistence
+```
 
-- Validation Accuracy: **91.68%**
-- Test Accuracy: **91.15%**
-- Test Loss: **0.2548**
+- **Auto-downloaded datasets** (`data/`) are excluded from Git via `.gitignore` to keep the repository lightweight.
+- **Reproducible outputs** (training histories `.csv`, learning curves `.png`, confusion matrices, reports, and best `.pt` checkpoints) are stored under each lab's `outputs/` folder.
 
-CNN outperformed MLP under the tested configurations. The most frequent confusion was between Shirt and T-shirt/top.
+## 5. Project Directory Structure
 
-### Training Performance
+```text
+Gr03_DeepLearning/
+├── Lab1/
+│   ├── FashionMNIST.ipynb
+│   ├── README.md
+│   └── outputs/
+│       └── lab1/
+│           ├── E1_history.csv
+│           ├── E2_history.csv
+│           ├── E3_history.csv
+│           ├── E4_history.csv
+│           ├── experiment_results.csv
+│           ├── loss_curves.png
+│           ├── accuracy_curves.png
+│           ├── confusion_matrix.png
+│           ├── predictions.png
+│           ├── best_fashionmnist_model.pt
+│           └── short_report.md
+├── lab2/
+│   └── .gitkeep
+├── lab3/
+│   └── .gitkeep
+├── .gitignore
+├── AI_USAGE.md
+└── README.md
+```
 
-![Loss Curves](outputs/lab1/loss_curves.png)
-
-![Accuracy Curves](outputs/lab1/accuracy_curves.png)
-
-### Classification Results
-
-![Confusion Matrix](outputs/lab1/confusion_matrix.png)
-
-![Predictions](outputs/lab1/predictions.png)
-
-## 6. Installation & Usage
+## 6. Installation & Configuration
 
 Clone the repository:
 
@@ -100,52 +70,41 @@ git clone https://github.com/dmins06/Gr03.Lab1_DeepLearning.git
 cd Gr03.Lab1_DeepLearning
 ```
 
-Install dependencies in an appropriate Python environment:
+Install dependencies in a Python 3.10+ virtual or Conda environment:
 
 ```bash
 python -m pip install torch torchvision numpy pandas matplotlib scikit-learn jupyter ipykernel
 ```
 
-Launch Jupyter Notebook:
+### Environment Variables
+
+No required environment variables or secret keys are needed. Optional runtime behavior (such as `CUDA_VISIBLE_DEVICES`) uses standard PyTorch defaults, automatically selecting CUDA GPU when available and falling back to CPU otherwise.
+
+## 7. Usage Instructions
+
+Navigate into the target lab directory before launching Jupyter so relative `data/` and `outputs/` paths resolve within that lab folder:
 
 ```bash
+cd Lab1
 jupyter notebook FashionMNIST.ipynb
 ```
 
-Select a compatible Python kernel and run all cells sequentially.
+See [`Lab1/README.md`](Lab1/README.md) for detailed experiment configurations and visual results.
 
-The dataset downloads automatically on first execution. Training uses CUDA if available; otherwise, it runs on CPU.
+## 8. Verification & Testing
 
-## 7. Repository Structure
+- Execute all cells in `Lab1/FashionMNIST.ipynb` sequentially (`Restart & Run All`).
+- Verify that `Lab1/outputs/lab1/` generates `experiment_results.csv`, training curves, `confusion_matrix.png`, `predictions.png`, and `best_fashionmnist_model.pt`, and that the checkpoint reload assertion in the final evaluation cells completes without error.
 
-```text
-Gr03.Lab1_DeepLearning/
-├── FashionMNIST.ipynb
-├── outputs/
-│   └── lab1/
-│       ├── E1_history.csv
-│       ├── E2_history.csv
-│       ├── E3_history.csv
-│       ├── E4_history.csv
-│       ├── experiment_results.csv
-│       ├── loss_curves.png
-│       ├── accuracy_curves.png
-│       ├── confusion_matrix.png
-│       ├── predictions.png
-│       ├── best_fashionmnist_model.pt
-│       └── short_report.md
-├── .gitignore
-└── README.md
-```
+## 9. Team Members
 
-## 8. Conclusion
+- **Group 03** – Deep Learning Coursework (`dmins06` and team members; detailed member roster pending).
 
-This lab demonstrates the complete image classification workflow, including preprocessing, model training, hyperparameter comparison, validation, testing, visualization, and model persistence.
+## 10. Known Limitations
 
-The CNN achieved the highest test accuracy of **91.15%**.
+- **Lab 1:** Experiments are evaluated with a single fixed random seed (`42`) and without data augmentation or learning-rate scheduling.
+- **Upcoming Labs:** `lab2/` and `lab3/` are currently placeholder directories awaiting future lab implementations.
 
-## References
+## 11. License
 
-- [Fashion-MNIST Dataset](https://github.com/zalandoresearch/fashion-mnist)
-- [PyTorch Documentation](https://pytorch.org/docs/stable/index.html)
-- [Torchvision Datasets](https://docs.pytorch.org/vision/stable/datasets.html)
+For academic and educational coursework use only (no formal open-source license specified).
